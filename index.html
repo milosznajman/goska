@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasza Historia ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --dark-pink: #c9184a;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-pink);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .section {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .section.active { display: flex; animation: fadeIn 0.8s; }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; 
+            color: var(--dark-pink); 
+            font-size: clamp(2rem, 8vw, 3.5rem); 
+            margin-bottom: 20px; 
+        }
+
+        /* --- SLIDER ZDJĘĆ --- */
+        .history-container { 
+            width: 95%; max-width: 850px; 
+            background: white; padding: 20px; 
+            border-radius: 30px; 
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.2); 
+            display: flex; flex-direction: column; align-items: center;
+        }
+        
+        .history-slide { display: none; width: 100%; }
+        .history-slide.active { display: block; animation: fadeIn 0.5s; }
+
+        .history-img-wrapper {
+            width: 100%; height: 55vh;
+            display: flex; justify-content: center; align-items: center;
+            background: url('swieta.png') center/cover no-repeat; 
+            border-radius: 15px;
+            margin-bottom: 15px; overflow: hidden;
+            border: 2px solid var(--soft-pink);
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .history-img-wrapper img {
+            max-width: 100%; max-height: 100%;
+            object-fit: contain; display: block;
+            filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.4));
+        }
+
+        /* --- VIDEO --- */
+        .video-wrapper {
+            width: 100%; max-width: 700px;
+            margin: 20px 0; border-radius: 20px;
+            overflow: hidden; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.3);
+            background: #000; border: 5px solid white;
+        }
+        video { width: 100%; display: block; }
+
+        /* --- PRZYCISKI --- */
+        .btn {
+            background: var(--primary-pink); color: white;
+            border: none; padding: 15px 40px; border-radius: 50px;
+            cursor: pointer; font-size: 1.1rem; font-weight: bold;
+            margin-top: 10px; transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+        .btn:hover { transform: translateY(-3px); background: var(--dark-pink); }
+
+        /* --- ZDRAPKI --- */
+        .scratch-card {
+            background: #eee; width: 450px; height: 180px; margin: 15px;
+            position: relative; border-radius: 15px; 
+            overflow: hidden;
+            border: 2px dashed var(--primary-pink);
+        }
+        
+        .scratch-card img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .scratch-canvas { 
+            position: absolute; 
+            top: 0; left: 0; 
+            cursor: crosshair; 
+            z-index: 1;
+        }
+
+        /* --- BONY (Zaktualizowane) --- */
+        .coupons-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 20px; max-width: 1200px; width: 100%; padding: 20px;
+            margin-top: 20px;
+        }
+        .coupon {
+            background: white; 
+            border: 2px dashed var(--primary-pink); 
+            padding: 0; /* Usunięty padding dla zdjęć */
+            border-radius: 15px; 
+            box-shadow: 6px 6px 0px var(--soft-pink);
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden;
+            animation: fadeIn 0.5s;
+            transition: transform 0.3s;
+        }
+        .coupon:hover { transform: scale(1.05); }
+        .coupon img { width: 100%; height: auto; display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <section id="section1" class="section active">
+        <h1>Nasza Historia ❤️</h1>
+        <div class="history-container">
+            <div id="slides-container" style="width: 100%;"></div>
+            <div style="margin: 15px 0; font-weight: bold; color: var(--primary-pink);">
+                <span id="slide-num" style="font-size: 1.5rem;">1</span> / 10
+            </div>
+            <button id="nextBtn" class="btn" onclick="nextSlide()">Następne zdjęcie ➔</button>
+            <button id="nextSectionBtn1" class="btn" style="display:none;" onclick="showSection(2)">Przejdź dalej ➔</button>
+        </div>
+    </section>
+
+    <section id="section2" class="section">
+        <h1>Nasza Piosenka 🎵<br>09.10.2025</h1>
+        <div class="video-wrapper">
+            <video id="video1" controls>
+                <source src="film1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <p style="margin-top:10px; font-style: italic;">Obejrzyj film, aby przejść do niespodzianki!</p>
+        <button id="nextSectionBtn2" class="btn" style="display:none;" onclick="showSection(3)">Przygotuj monetę do drapania ➔</button>
+    </section>
+
+    <section id="section3" class="section">
+        <h1>Zdrap niespodzianki! 🎁</h1>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+            <div class="scratch-card">
+                <img src="Zdrapka1.png" alt="Niespodzianka 1">
+                <canvas class="scratch-canvas" width="450" height="180"></canvas>
+            </div>
+            <div class="scratch-card">
+                <img src="Zdrapka2.png" alt="Niespodzianka 2">
+                <canvas class="scratch-canvas" width="450" height="180"></canvas>
+            </div>
+            <div class="scratch-card">
+                <img src="Zdrapka3.png" alt="Niespodzianka 3">
+                <canvas class="scratch-canvas" width="450" height="180"></canvas>
+            </div>
+            <div class="scratch-card">
+                <img src="Zdrapka4.png" alt="Niespodzianka 4">
+                <canvas class="scratch-canvas" width="450" height="180"></canvas>
+            </div>
+        </div>
+        <button id="nextSectionBtn3" class="btn" onclick="showSection(4)">Twoje Bony ➔</button>
+    </section>
+
+    <section id="section4" class="section">
+        <h1>Twoje Bony 🎫</h1>
+        <p style="font-style: italic; color: var(--dark-pink);">Te bony należą do Ciebie!</p>
+        <div class="coupons-grid" id="coupons-container"></div>
+        <audio id="bgMusic" loop>
+            <source src="muzyka.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <script>
+        const historyData = [
+            "Pierwsze dni poznania się na FiveM",
+            "Ty z jakąś szmatą Mają (wolałeś ją wtedy ode mnie -.-)",
+            "5 lat później miałam Cię swatać z moją kumpelą na FiveM",
+            "Nasza 1 randka IC, bo z nią się nie dogadywałeś",
+            "Nasze pierwsze rozmowy prywatne",
+            "Po nocy kiedy byłam najebana",
+            "Zaczęłam w Tobie postrzegać kogoś wartościowego",
+            "Twoje śmieszne podrywki w moją stronę",
+            "Kiedy byłam w szpitalu, martwiłeś się o mnie <3",
+            "Potwierdziliśmy sobie, że zaczynamy ze sobą kręcić na serio"
+        ];
+
+        // Inicjalizacja historii
+        const slidesContainer = document.getElementById('slides-container');
+        historyData.forEach((text, i) => {
+            const div = document.createElement('div');
+            div.className = `history-slide ${i === 0 ? 'active' : ''}`;
+            div.innerHTML = `
+                <div class="history-img-wrapper">
+                    <img src="nr ${i+1}.png" alt="Zdj ${i+1}" onerror="this.src='https://via.placeholder.com/600x400?text=Zdjęcie+nr+${i+1}'">
+                </div>
+                <div class="history-desc" style="font-weight:600; padding:10px;">${text}</div>
+            `;
+            slidesContainer.appendChild(div);
+        });
+
+        let currentSlide = 0;
+        function nextSlide() {
+            const slides = document.querySelectorAll('.history-slide');
+            slides[currentSlide].classList.remove('active');
+            currentSlide++;
+            if (currentSlide < slides.length) {
+                slides[currentSlide].classList.add('active');
+                document.getElementById('slide-num').innerText = currentSlide + 1;
+                if(currentSlide === 9) {
+                    document.getElementById('nextBtn').style.display = 'none';
+                    document.getElementById('nextSectionBtn1').style.display = 'inline-block';
+                }
+            }
+        }
+
+        const v1 = document.getElementById('video1');
+        const bgMusic = document.getElementById('bgMusic');
+
+        function showSection(num) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section' + num).classList.add('active');
+            
+            if(num === 2) v1.play().catch(() => console.log("Wymagana interakcja"));
+            if(num === 3) {
+                v1.pause();
+                setTimeout(initScratchCards, 100);
+            }
+            if(num === 4) {
+                bgMusic.play().catch(() => console.log("Audio zablokowane"));
+                initCoupons(); // Generuj bony po wejściu w sekcję
+            }
+        }
+
+        v1.onended = function() {
+            document.getElementById('nextSectionBtn2').style.display = 'inline-block';
+        };
+
+        function initScratchCards() {
+            const canvases = document.querySelectorAll('.scratch-canvas');
+            canvases.forEach(canvas => {
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#b7b7b7';
+                ctx.fillRect(0, 0, 450, 180);
+
+                let isDrawing = false;
+                function scratch(e) {
+                    const rect = canvas.getBoundingClientRect();
+                    const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+                    const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.beginPath(); 
+                    ctx.arc(x, y, 25, 0, Math.PI * 2); 
+                    ctx.fill();
+                }
+
+                canvas.addEventListener('mousedown', () => isDrawing = true);
+                window.addEventListener('mouseup', () => isDrawing = false);
+                canvas.addEventListener('mousemove', (e) => { if(isDrawing) scratch(e); });
+                canvas.addEventListener('touchstart', (e) => { 
+                    isDrawing = true; scratch(e); e.preventDefault(); 
+                }, {passive: false});
+                canvas.addEventListener('touchmove', (e) => { 
+                    if(isDrawing) scratch(e); e.preventDefault(); 
+                }, {passive: false});
+            });
+        }
+
+        // Nowa funkcja inicjalizująca bony jako zdjęcia
+        function initCoupons() {
+            const container = document.getElementById('coupons-container');
+            if (container.children.length > 0) return; // Zapobiega dublowaniu przy powrocie do sekcji
+
+            for (let i = 1; i <= 18; i++) {
+                const div = document.createElement('div');
+                div.className = 'coupon';
+                
+                const img = document.createElement('img');
+                img.src = `v${i}.png`;
+                img.alt = `Bon ${i}`;
+                // Fallback jeśli zdjęcie nie istnieje
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    this.parentElement.innerText = `🎫 Bon nr ${i}`;
+                    this.parentElement.style.padding = "20px";
+                };
+
+                div.appendChild(img);
+                container.appendChild(div);
+            }
+        }
+    </script>
+</body>
+</html>
